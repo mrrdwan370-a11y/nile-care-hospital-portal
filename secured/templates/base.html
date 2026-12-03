@@ -33,6 +33,7 @@
   {% with msgs = get_flashed_messages() %}
     {% if msgs %}<div class="flash">{% for m in msgs %}<p style="margin:0">{{ m }}</p>{% endfor %}</div>{% endif %}
   {% endwith %}
+  <div class="demo-notice" role="note">Course demo - this is not a real hospital. Please do not enter real personal information.</div>
   {% block content %}{% endblock %}
 </main>
 <footer>Nile Care Hospital &middot; Patient Appointments Portal &middot; demo application built for a cybersecurity course</footer>
