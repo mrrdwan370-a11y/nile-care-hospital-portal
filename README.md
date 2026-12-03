@@ -13,6 +13,16 @@ application, attack it in a local lab, then secure it and show the difference.
 | `docs/` | Documentation (DOCX/PDF) and the presentation (PPTX). |
 | `recording/` | The recorded practical part (MP4). |
 
+## Live demo
+
+**<https://nilecare.pythonanywhere.com/>** - the secured build, running on PythonAnywhere.
+
+It serves `secured/` exactly as it is in this repository. Its database is seeded by
+`secured/bootstrap.py`, which takes the demo passwords from the environment, so the public
+instance does **not** use the lab passwords printed further down. It is a free-tier course
+demo with synthetic data only: everything entered there is visible to anyone with the link,
+so do not put anything real into it.
+
 ## Run the vulnerable build
 
 ```bash
@@ -31,6 +41,21 @@ python3 seed.py          # creates hospital_secured.db, bcrypt hashes
 python3 app.py --https   # https://127.0.0.1:5001 with a self-signed certificate
 # or: python3 app.py --http --port 5001   (plain HTTP, for a quick local look)
 ```
+
+## Deploy the secured build
+
+`secured/` also ships what a host needs:
+
+```bash
+cd secured
+pip install -r requirements.txt          # Flask, bcrypt, gunicorn
+export DEMO_ADMIN_PASSWORD='...'         # passwords for the public demo database
+export DEMO_PATIENT_PASSWORD='...'
+gunicorn wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4
+```
+
+`wsgi.py` seeds the database on first boot through `bootstrap.py`, which uses the same
+synthetic data as `seed.py` but never the passwords from this file.
 
 ## Demo accounts
 
