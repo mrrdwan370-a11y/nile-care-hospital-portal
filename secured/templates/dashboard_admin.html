@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Clinic dashboard &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Clinic dashboard</h1>
+<p class="lede">Staff view: every appointment booked through the portal.</p>
+<div class="grid cols-4">
+  <div class="stat"><b>{{ stats.appointments }}</b><span>Appointments</span></div>
+  <div class="stat"><b>{{ stats.pending }}</b><span>Awaiting confirmation</span></div>
+  <div class="stat"><b>{{ stats.patients }}</b><span>Registered patients</span></div>
+  <div class="stat"><b>{{ stats.doctors }}</b><span>Doctors</span></div>
+</div>
+<h2>All appointments</h2>
+<table>
+  <thead><tr><th>#</th><th>Patient</th><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['id'] }}</td><td>{{ r['full_name'] }}</td><td>{{ r['appt_date'] }}</td><td>{{ r['appt_time'] }}</td>
+    <td>{{ r['doctor'] }}</td><td><span class="pill {{ r['status'] }}">{{ r['status'] }}</span></td>
+    <td><a href="{{ url_for('appointment', aid=r['id']) }}">Open</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

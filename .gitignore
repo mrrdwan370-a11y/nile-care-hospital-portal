@@ -1,0 +1,11 @@
+# local databases and caches (created by seed.py / running the app)
+*.db
+__pycache__/
+*.pyc
+.venv/
+
+# local tooling: sqlmap, Nikto, ZAP and the JDK are downloaded, never committed
+tools/
+
+# generated demo artefacts that are not source
+recording/frames/

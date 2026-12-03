@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Book an appointment &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Book an appointment</h1>
+<p class="lede">Choose a department, a doctor and a slot. The clinic confirms every request.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form class="stack" method="post" action="{{ url_for('book') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div><label for="department">Department</label>
+    <select id="department" name="department">
+      {% for d in departments %}<option {% if form.get('department')==d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select></div>
+  <div><label for="doctor">Doctor</label>
+    <select id="doctor" name="doctor">
+      {% for d in doctors %}
+      {% set label = d['name'] ~ ' \u2014 ' ~ d['department'] %}
+      <option {% if form.get('doctor')==label %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select></div>
+  <div><label for="appt_date">Date</label><input id="appt_date" type="date" name="appt_date" value="{{ form.get('appt_date','') }}" required></div>
+  <div><label for="appt_time">Time</label>
+    <select id="appt_time" name="appt_time">
+      {% for s in slots %}<option {% if form.get('appt_time')==s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select></div>
+  <div><label for="reason">Reason for the visit</label><textarea id="reason" name="reason" maxlength="500" placeholder="Briefly describe the symptoms or the follow-up you need">{{ form.get('reason','') }}</textarea></div>
+  <button class="btn" type="submit">Request appointment</button>
+</form>
+{% endblock %}

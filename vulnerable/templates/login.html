@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Sign in</h1>
+<p class="lede">Use your patient account, or a staff account for the clinic dashboard.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form class="stack" method="post" action="{{ url_for('login') }}">
+  <div><label for="username">Username</label><input id="username" name="username" autocomplete="username" required></div>
+  <div><label for="password">Password</label><input id="password" type="password" name="password" autocomplete="current-password" required></div>
+  <button class="btn" type="submit">Sign in</button>
+</form>
+<p style="color:var(--muted);font-size:13.5px">No account yet? <a href="{{ url_for('register') }}">Register as a patient</a>.</p>
+{% if sql %}<h2>Last query executed</h2><div class="mono">{{ sql }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}My appointments &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user['full_name'] }}</h1>
+<p class="lede">Here are your appointments at Nile Care Hospital.</p>
+<p><a class="btn" href="{{ url_for('book') }}">Book a new appointment</a></p>
+<h2>My appointments</h2>
+{% if rows %}
+<table>
+  <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Doctor</th><th>Department</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['id'] }}</td><td>{{ r['appt_date'] }}</td><td>{{ r['appt_time'] }}</td>
+    <td>{{ r['doctor'] }}</td><td>{{ r['department'] }}</td>
+    <td><span class="pill {{ r['status'] }}">{{ r['status'] }}</span></td>
+    <td><a href="{{ url_for('appointment', aid=r['id']) }}">Details</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="card"><p style="margin:0">No appointments yet. <a href="{{ url_for('book') }}">Book your first visit</a>.</p></div>
+{% endif %}
+{% endblock %}

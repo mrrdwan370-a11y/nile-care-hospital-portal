@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Book your hospital visit in under a minute</h1>
+  <p>Nile Care Hospital brings cardiology, dermatology, orthopedics, pediatrics and neurology appointments into one portal. Patients book and track visits; clinic staff manage the schedule.</p>
+  <a class="btn" href="{{ url_for('register') }}">Create a patient account</a>
+  <a class="btn-ghost" style="margin-left:10px;color:#fff!important;border-color:rgba(255,255,255,.4)" href="{{ url_for('login') }}">Sign in</a>
+</section>
+<h2>Departments</h2>
+<div class="grid cols-3">
+  {% for d in departments %}
+  <div class="card"><h3>{{ d }}</h3><p style="margin:0;color:var(--muted);font-size:14px">Consultants available this week.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

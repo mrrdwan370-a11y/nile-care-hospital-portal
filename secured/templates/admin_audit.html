@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Audit log &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<p class="lede">Security-relevant events recorded by the application, newest first.</p>
+<table>
+  <thead><tr><th>#</th><th>Time (UTC)</th><th>Event</th><th>Detail</th><th>Source</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td>{{ r['id'] }}</td><td>{{ r['ts'] }}</td><td><span class="pill pending">{{ r['event'] }}</span></td>
+      <td>{{ r['detail'] }}</td><td>{{ r['ip'] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

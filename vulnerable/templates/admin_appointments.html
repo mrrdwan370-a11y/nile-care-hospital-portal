@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}All appointments &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>All appointments</h1>
+<p class="lede">Full schedule across every patient.</p>
+<table>
+  <thead><tr><th>#</th><th>Patient</th><th>Email</th><th>Date</th><th>Time</th><th>Doctor</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r['id'] }}</td><td>{{ r['full_name'] }}</td><td>{{ r['email'] }}</td>
+    <td>{{ r['appt_date'] }}</td><td>{{ r['appt_time'] }}</td><td>{{ r['doctor'] }}</td>
+    <td><span class="pill {{ r['status'] }}">{{ r['status'] }}</span></td>
+    <td><form method="post" action="{{ url_for('admin_set_status', aid=r['id']) }}" style="display:flex;gap:6px">
+      <select name="status" style="width:auto;padding:4px 8px"><option>confirmed</option><option>pending</option><option>cancelled</option></select>
+      <button class="btn" style="padding:4px 10px;font-size:13px">Save</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Appointment #{{ a['id'] }} &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Appointment #{{ a['id'] }}</h1>
+<p class="lede">Patient record linked to this visit.</p>
+<div class="card">
+  <dl class="kv">
+    <dt>Patient</dt><dd>{{ a['full_name'] }}</dd>
+    <dt>Email</dt><dd>{{ a['email'] }}</dd>
+    <dt>Phone</dt><dd>{{ a['phone'] }}</dd>
+    <dt>Doctor</dt><dd>{{ a['doctor'] }}</dd>
+    <dt>Department</dt><dd>{{ a['department'] }}</dd>
+    <dt>Date</dt><dd>{{ a['appt_date'] }} at {{ a['appt_time'] }}</dd>
+    <dt>Status</dt><dd><span class="pill {{ a['status'] }}">{{ a['status'] }}</span></dd>
+    <dt>Reason</dt><dd>{{ a['reason']|safe }}</dd>
+  </dl>
+</div>
+<p style="margin-top:18px"><a href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a></p>
+{% endblock %}

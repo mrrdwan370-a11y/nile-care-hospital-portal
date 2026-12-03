@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Create a patient account</h1>
+<p class="lede">Your appointments and visit notes stay tied to this account.</p>
+{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<form class="stack" method="post" action="{{ url_for('register') }}">
+  <div><label for="full_name">Full name</label><input id="full_name" name="full_name" required></div>
+  <div><label for="username">Username</label><input id="username" name="username" required></div>
+  <div><label for="email">Email</label><input id="email" type="email" name="email" required></div>
+  <div><label for="phone">Phone</label><input id="phone" name="phone"></div>
+  <div><label for="password">Password</label><input id="password" type="password" name="password" required></div>
+  <button class="btn" type="submit">Create account</button>
+</form>
+{% endblock %}

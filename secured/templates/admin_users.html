@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Staff admin &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Staff administration</h1>
+<p class="lede">Every account in the portal. Password hashes are never displayed.</p>
+<table>
+  <thead><tr><th>#</th><th>Username</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+  <tr><td>{{ u['id'] }}</td><td>{{ u['username'] }}</td><td>{{ u['full_name'] }}</td><td>{{ u['email'] }}</td>
+      <td>{{ u['phone'] }}</td><td>{{ u['role'] }}</td><td>{{ u['created_at'] }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

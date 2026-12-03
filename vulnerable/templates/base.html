@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Nile Care Hospital{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">&#10010;</span> Nile Care Hospital</div>
+  <nav>
+    {% if session.get('uid') %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('book') }}">Book appointment</a>
+      <a href="{{ url_for('search') }}">Find a doctor</a>
+      {% if session.get('role') == 'admin' %}<a href="{{ url_for('admin_users') }}">Admin</a>{% endif %}
+      <span class="who">{{ session.get('name') }}</span>
+      <a class="btn-ghost" href="{{ url_for('logout') }}">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Sign in</a>
+      <a class="btn" href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% with msgs = get_flashed_messages() %}
+    {% if msgs %}<div class="flash">{% for m in msgs %}<p style="margin:0">{{ m }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Nile Care Hospital &middot; Patient Appointments Portal &middot; demo application built for a cybersecurity course</footer>
+</body>
+</html>

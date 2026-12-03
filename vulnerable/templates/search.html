@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Find a doctor &middot; Nile Care Hospital{% endblock %}
+{% block content %}
+<h1>Find a doctor</h1>
+<p class="lede">Search by name, department or specialty.</p>
+<form class="stack" method="get" action="{{ url_for('search') }}" style="max-width:560px">
+  <div><label for="q">Search</label><input id="q" name="q" value="{{ q }}" placeholder="Cardiology"></div>
+  <button class="btn" type="submit">Search</button>
+</form>
+{% if error %}<div class="error" style="margin-top:20px">{{ error }}</div>{% endif %}
+{% if q %}
+<h2>Results for &ldquo;{{ q }}&rdquo;</h2>
+{% if doctors %}
+<table>
+  <thead><tr><th>Doctor</th><th>Department</th><th>Specialty</th><th>Room</th></tr></thead>
+  <tbody>
+  {% for d in doctors %}<tr><td>{{ d['name'] }}</td><td>{{ d['department'] }}</td><td>{{ d['specialty'] }}</td><td>{{ d['room'] }}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% else %}<div class="card"><p style="margin:0">No doctors matched.</p></div>{% endif %}
+{% if sql %}<h2>Query executed</h2><div class="mono">{{ sql }}</div>{% endif %}
+{% endif %}
+{% endblock %}
